@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il mio Hub</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧩</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5ff;--card:#fff;--ink:#1c1740;--mut:#6b668f;--line:#e4e1f7;--side:#241a5e;--c1:#6d4aff;--c2:#00a896;--c3:#ff5a5f;--c4:#f5a000;--c5:#2f8cff;--c6:#b83ce8;--a:var(--c1);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#14112b;--card:#1f1b40;--ink:#f0eeff;--mut:#a39fcf;--line:#342e66;--side:#0e0b21;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex}
+aside{width:230px;background:var(--side);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px;flex-shrink:0;overflow-y:auto}
+aside h1{font-size:22px;font-weight:800;margin:0 8px 14px;background:linear-gradient(90deg,#b9a7ff,#ff9ec4,#ffc46b);-webkit-background-clip:text;background-clip:text;color:transparent}
+aside a{color:#d9d4ff;text-decoration:none;padding:10px 12px;border-radius:12px;display:flex;gap:10px;align-items:center;font-weight:600}
+aside a i{width:10px;height:10px;border-radius:50%}
+aside a.on,aside a:hover{background:rgba(255,255,255,.12);color:#fff}
+aside .bk{margin-top:auto;display:grid;gap:6px}
+aside button{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:10px;padding:9px;font:inherit;cursor:pointer}
+main{flex:1;overflow-y:auto;padding:32px clamp(16px,4vw,48px);min-width:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px}
+.kpi b{display:block;font-size:28px;font-weight:800;color:var(--a)}
+.kpi span{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+.btn{background:var(--a);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px}
+.li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}.li .g{flex:1;min-width:0}
+.li small{color:var(--mut);display:block}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar>div{height:100%;background:var(--a);border-radius:9px}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--a);color:#fff;font-weight:600}
+.pos{color:var(--c2)}.neg{color:var(--c3)}
+.notes{display:grid;grid-template-columns:260px 1fr;gap:14px}
+.nl{max-height:70vh;overflow-y:auto}
+.nl .it{padding:10px;border-radius:10px;cursor:pointer}
+.nl .it.on{background:var(--bg);box-shadow:inset 3px 0 var(--a)}
+.ed{display:flex;flex-direction:column;gap:10px}
+.ed textarea{min-height:46vh;resize:vertical;line-height:1.6}
+.ed .t{font-size:22px;font-weight:800}
+.pv{line-height:1.7;min-height:46vh}.pv h3,.pv h4{margin:.6em 0 .2em}
+.empty{color:var(--mut);padding:20px;text-align:center}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600;padding:6px 0}
+@media(max-width:760px){body{flex-direction:column}aside{width:100%;flex-direction:row;flex-wrap:wrap;padding:10px}aside h1{display:none}aside .bk{margin:0;display:flex}.notes{grid-template-columns:1fr}.nl{max-height:200px}}
+</style>
+</head>
+<body>
+<aside>
+<h1>Il mio Hub</h1>
+<a href="#appunti"><i style="background:var(--c1)"></i>Appunti</a>
+<a href="#budget"><i style="background:var(--c2)"></i>Budget</a>
+<a href="#esami"><i style="background:var(--c3)"></i>Esami</a>
+<a href="#business"><i style="background:var(--c4)"></i>Business online</a>
+<a href="#file"><i style="background:var(--c5)"></i>File</a>
+<a href="#privato"><i style="background:var(--c6)"></i>Privato 🔒</a>
+<div class="bk"><button onclick="exp()">Esporta dati</button><button onclick="document.getElementById('imp').click()">Importa dati</button><input id="imp" type="file" accept=".json" hidden onchange="imp(this)"></div>
+</aside>
+<main id="m"></main>
+<script>
+const K='hub-v1',$=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const eur=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+const STEPS=['Scegliere una nicchia','Studiare 3 competitor','Definire l’offerta (cosa vendo e a chi)','Creare una pagina di vendita semplice','Portare i primi 10 visitatori','Ottenere il primo cliente','Misurare e migliorare'];
+const def=()=>({notes:[],tx:[],exams:[],steps:STEPS.map(t=>({id:uid(),t,d:false})),ideas:[],limit:0,cur:null});
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(K)))}catch(x){S=def()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}};
+const CATS=['Casa','Cibo','Trasporti','Studio','Svago','Altro'];
+let month=new Date().toISOString().slice(0,7);
+
+function md(t){return e(t).replace(/^### (.*)$/gm,'<h4>$1</h4>').replace(/^#{1,2} (.*)$/gm,'<h3>$1</h3>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^- (.*)$/gm,'• $1').replace(/\n/g,'<br>')}
+
+/* APPUNTI */
+let prev=false;
+function pNotes(){
+ document.body.style.setProperty('--a','var(--c1)');
+ const n=S.notes.find(x=>x.id===S.cur);
+ return `<h2>Appunti</h2><p class="sub">Scrivi in Markdown semplice: # titoli, **grassetto**, - elenchi.</p>
+ <div class="notes"><div class="card nl"><button class="btn" style="width:100%;margin-bottom:8px" onclick="nNew()">Nuovo appunto</button>
+ ${S.notes.map(x=>`<div class="it ${x.id===S.cur?'on':''}" onclick="nSel('${x.id}')"><b>${e(x.title||'Senza titolo')}</b><small style="color:var(--mut);display:block">${e(x.tag||'')}</small></div>`).join('')||'<div class="empty">Nessun appunto. Creane uno.</div>'}</div>
+ <div class="card ed">${n?`<input class="t" id="nt" value="${e(n.title)}" placeholder="Titolo" oninput="nUp('title',this.value)">
+ <input id="ntag" value="${e(n.tag)}" placeholder="Materia o tag (es. Analisi 1)" oninput="nUp('tag',this.value)">
+ <div class="row" style="margin:0"><button class="btn" onclick="prev=!prev;route()">${prev?'Modifica':'Anteprima'}</button><button class="btn" style="background:var(--c3)" onclick="nDel()">Elimina</button></div>
+ ${prev?`<div class="pv">${md(n.body)}</div>`:`<textarea id="nb" placeholder="Scrivi qui i tuoi appunti…" oninput="nUp('body',this.value)">${e(n.body)}</textarea>`}`:'<div class="empty">Scegli un appunto o creane uno nuovo.</div>'}</div></div>`}
+function nNew(){const n={id:uid(),title:'',tag:'',body:''};S.notes.unshift(n);S.cur=n.id;prev=false;save();route()}
+function nSel(id){S.cur=id;prev=false;save();route()}
+function nUp(k,v){const n=S.notes.find(x=>x.id===S.cur);n[k]=v;save();if(k!=='body')document.querySelectorAll('.nl .it.on b')[0].textContent=S.notes.find(x=>x.id===S.cur).title||'Senza titolo'}
+function nDel(){if(!confirm('Eliminare questo appunto?'))return;S.notes=S.notes.filter(x=>x.id!==S.cur);S.cur=null;save();route()}
+
+/* BUDGET */
+function pBudget(){
+ const D=BS();
+ document.body.style.setProperty('--a','var(--c2)');
+ const t=D.tx.filter(x=>x.d.startsWith(month)).sort((a,b)=>b.d.localeCompare(a.d));
+ const inc=t.filter(x=>x.k==='in').reduce((s,x)=>s+x.a,0),out=t.filter(x=>x.k==='out').reduce((s,x)=>s+x.a,0);
+ const by={};t.filter(x=>x.k==='out').forEach(x=>by[x.c]=(by[x.c]||0)+x.a);
+ const lim=D.limit>0?Math.min(100,out/D.limit*100):0;
+ return `<h2>${PB?'Budget privato':'Budget'}</h2><p class="sub">Entrate e spese del mese.</p>
+ <div class="row"><input type="month" value="${month}" onchange="month=this.value;route()"><label>Limite spese <input type="number" min="0" value="${D.limit||''}" placeholder="€" style="width:110px" onchange="BS().limit=+this.value;sv();route()"></label></div>
+ <div class="grid"><div class="card kpi"><b class="pos">${eur(inc)}</b><span>Entrate</span></div><div class="card kpi"><b class="neg">${eur(out)}</b><span>Spese</span></div><div class="card kpi"><b>${eur(inc-out)}</b><span>Saldo</span></div></div>
+ ${D.limit>0?`<div class="card" style="margin-bottom:18px"><div class="row" style="margin-bottom:8px;justify-content:space-between"><b>Limite mensile</b><span>${eur(out)} di ${eur(D.limit)}</span></div><div class="bar"><div style="width:${lim}%;background:${out>D.limit?'var(--c3)':'var(--c2)'}"></div></div></div>`:''}
+ <div class="card" style="margin-bottom:18px"><div class="row"><select id="bk"><option value="out">Spesa</option><option value="in">Entrata</option></select><input id="bd" placeholder="Descrizione" style="flex:1"><select id="bc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><input id="ba" type="number" min="0" step="0.01" placeholder="€" style="width:100px"><input id="bdt" type="date" value="${new Date().toISOString().slice(0,10)}"><button class="btn" onclick="bAdd()">Aggiungi</button></div>
+ ${Object.keys(by).length?Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div style="margin:8px 0"><div class="row" style="margin:0 0 4px;justify-content:space-between"><span>${c}</span><span>${eur(v)}</span></div><div class="bar"><div style="width:${v/out*100}%"></div></div></div>`).join(''):''}</div>
+ <div class="card">${t.map(x=>`<div class="li"><div class="g">${e(x.n||x.c)}<small>${x.d} · ${x.c}</small></div><b class="${x.k==='in'?'pos':'neg'}">${x.k==='in'?'+':'−'}${eur(x.a)}</b><button class="x" aria-label="Elimina" onclick="bDel('${x.id}')">×</button></div>`).join('')||'<div class="empty">Nessun movimento in questo mese.</div>'}</div>`}
+function bAdd(){const a=+$('#ba').value;if(!a||a<=0)return;BS().tx.push({id:uid(),k:$('#bk').value,n:$('#bd').value,c:$('#bc').value,a,d:$('#bdt').value});sv();route()}
+function bDel(id){BS().tx=BS().tx.filter(x=>x.id!==id);sv();route()}
+
+/* ESAMI */
+function pEsami(){
+ document.body.style.setProperty('--a','var(--c3)');
+ const L=[...S.exams].sort((a,b)=>a.d.localeCompare(b.d));
+ const done=S.exams.filter(x=>x.done&&x.g>=18),cfu=done.reduce((s,x)=>s+x.cfu,0);
+ const avg=cfu?done.reduce((s,x)=>s+x.g*x.cfu,0)/cfu:0;
+ const today=new Date(new Date().toISOString().slice(0,10));
+ return `<h2>Esami e scadenze</h2><p class="sub">Date, CFU e media ponderata.</p>
+ <div class="grid"><div class="card kpi"><b>${avg?avg.toFixed(2):'–'}</b><span>Media ponderata</span></div><div class="card kpi"><b>${cfu}</b><span>CFU superati</span></div><div class="card kpi"><b>${S.exams.filter(x=>!x.done).length}</b><span>Da fare</span></div></div>
+ <div class="card" style="margin-bottom:18px"><div class="row" style="margin:0"><input id="en" placeholder="Esame o scadenza" style="flex:1"><input id="ed" type="date"><input id="ec" type="number" min="0" placeholder="CFU" style="width:80px"><button class="btn" onclick="xAdd()">Aggiungi</button></div></div>
+ <div class="card">${L.map(x=>{const dd=Math.round((new Date(x.d)-today)/864e5);return `<div class="li"><input type="checkbox" ${x.done?'checked':''} aria-label="Fatto" onchange="xTog('${x.id}',this.checked)"><div class="g"><span style="${x.done?'text-decoration:line-through;color:var(--mut)':''}">${e(x.n)}</span><small>${x.d||'senza data'} · ${x.cfu||0} CFU</small></div>
+ ${x.done?`<input type="number" min="18" max="31" value="${x.g||''}" placeholder="Voto" style="width:80px" onchange="xG('${x.id}',+this.value)">`:(x.d?`<span class="chip" style="background:${dd<0?'var(--mut)':dd<=7?'var(--c3)':'var(--c1)'}">${dd<0?'scaduto':dd===0?'oggi':'tra '+dd+' g'}</span>`:'')}
+ <button class="x" aria-label="Elimina" onclick="xDel('${x.id}')">×</button></div>`}).join('')||'<div class="empty">Aggiungi il tuo primo esame.</div>'}</div>`}
+function xAdd(){const n=$('#en').value.trim();if(!n)return;S.exams.push({id:uid(),n,d:$('#ed').value,cfu:+$('#ec').value||0,done:false,g:0});save();route()}
+function xTog(id,v){S.exams.find(x=>x.id===id).done=v;save();route()}
+function xG(id,v){S.exams.find(x=>x.id===id).g=v;save();route()}
+function xDel(id){S.exams=S.exams.filter(x=>x.id!==id);save();route()}
+
+/* BUSINESS */
+function pBiz(){
+ document.body.style.setProperty('--a','var(--c4)');
+ const p=S.steps.length?Math.round(S.steps.filter(x=>x.d).length/S.steps.length*100):0;
+ return `<h2>Imparare un business online</h2><p class="sub">Percorso a tappe e raccolta di idee.</p>
+ <div class="card" style="margin-bottom:18px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>Avanzamento</b><b>${p}%</b></div><div class="bar"><div style="width:${p}%"></div></div></div>
+ <div class="card" style="margin-bottom:18px"><b>Tappe</b>${S.steps.map(x=>`<div class="li"><input type="checkbox" ${x.d?'checked':''} aria-label="Fatto" onchange="sTog('${x.id}',this.checked)"><div class="g" style="${x.d?'text-decoration:line-through;color:var(--mut)':''}">${e(x.t)}</div><button class="x" aria-label="Elimina" onclick="sDel('${x.id}')">×</button></div>`).join('')}
+ <div class="row" style="margin:12px 0 0"><input id="st" placeholder="Nuova tappa" style="flex:1"><button class="btn" onclick="sAdd()">Aggiungi</button></div></div>
+ <div class="card"><b>Idee e risorse</b><div class="row" style="margin:12px 0"><input id="it" placeholder="Idea, corso o link da ricordare" style="flex:1"><button class="btn" onclick="iAdd()">Salva</button></div>
+ ${S.ideas.map(x=>`<div class="li"><div class="g">${e(x.t)}</div><button class="x" aria-label="Elimina" onclick="iDel('${x.id}')">×</button></div>`).join('')||'<div class="empty">Nessuna idea salvata.</div>'}</div>`}
+function sTog(id,v){S.steps.find(x=>x.id===id).d=v;save();route()}
+function sDel(id){S.steps=S.steps.filter(x=>x.id!==id);save();route()}
+function sAdd(){const t=$('#st').value.trim();if(!t)return;S.steps.push({id:uid(),t,d:false});save();route()}
+function iAdd(){const t=$('#it').value.trim();if(!t)return;S.ideas.unshift({id:uid(),t});save();route()}
+function iDel(id){S.ideas=S.ideas.filter(x=>x.id!==id);save();route()}
+
+/* BACKUP */
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='hub-backup.json';a.click()}
+function imp(i){const f=i.files[0];if(!f)return;f.text().then(t=>{try{S=Object.assign(def(),JSON.parse(t));save();route()}catch(x){alert('File non valido: scegli un backup esportato da questo sito.')}})}
+
+/* FILE (IndexedDB, solo in questo browser) */
+const DB=()=>new Promise((ok,ko)=>{const r=indexedDB.open('hub-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const tx=async(m,f)=>{const d=await DB();return new Promise((ok,ko)=>{const t=d.transaction('f',m),q=f(t.objectStore('f'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)})};
+let LF={y:'1',s:'1'};
+function pFiles(){
+ document.body.style.setProperty('--a','var(--c5)');post=fList;
+ return `<h2>File</h2><p class="sub">Carica i PDF e organizzali per anno, semestre e materia. I file restano in questo browser.</p>
+ <div class="card" style="margin-bottom:18px"><div class="row" style="margin:0"><select id="fy">${[1,2,3,4,5].map(n=>`<option value="${n}">Anno ${n}</option>`).join('')}</select><select id="fs"><option value="1">Semestre 1</option><option value="2">Semestre 2</option></select><input id="fm" list="ml" placeholder="Materia" style="flex:1"><datalist id="ml"></datalist><input id="ff" type="file" multiple accept="application/pdf,.pdf"><button class="btn" onclick="fUp()">Carica nel browser</button><button class="btn" style="background:var(--c6)" onclick="fRepo()">Carica nella repo</button></div></div><div id="fl"></div>`}
+async function fList(){
+ const a=await tx('readonly',s=>s.getAll()).catch(()=>null),rp=await repoFiles(),all=[...(a||[]),...rp],el=$('#fl');if(!el)return;
+ $('#fy').value=LF.y;$('#fs').value=LF.s;
+ if(!a&&!rp.length){el.innerHTML='<div class="empty card">Archivio non disponibile in questo browser.</div>';return}
+ $('#ml').innerHTML=[...new Set(all.map(x=>x.m))].map(m=>`<option value="${e(m)}">`).join('');
+ if(!all.length){el.innerHTML='<div class="empty card">Nessun file. Scegli anno, semestre e materia, poi carica i PDF.</div>';return}
+ const g={};all.forEach(x=>(((g[x.y]??={})[x.s]??={})[x.m]??=[]).push(x));
+ el.innerHTML=Object.keys(g).sort().map(y=>`<details open class="card"><summary>Anno ${y}</summary>${Object.keys(g[y]).sort().map(s=>`<details open style="margin-left:14px"><summary>Semestre ${s}</summary>${Object.keys(g[y][s]).sort().map(m=>`<div style="margin:6px 0 2px 14px"><b>${e(m)}</b>${g[y][s][m].map(f=>`<div class="li"><div class="g">${e(f.n)}<small>${(f.z/1048576).toFixed(1)} MB</small></div><button class="btn" onclick="fOpen('${f.id}')">Apri</button>${f.r?'<span class="chip">repo</span>':`<button class="x" aria-label="Elimina" onclick="fDel('${f.id}')">×</button>`}</div>`).join('')}</div>`).join('')}</details>`).join('')}</details>`).join('')}
+async function fUp(){
+ const fs=[...$('#ff').files],m=$('#fm').value.trim();
+ if(!fs.length||!m){alert('Scegli almeno un file e scrivi la materia.');return}
+ LF={y:$('#fy').value,s:$('#fs').value};
+ try{navigator.storage?.persist?.();for(const f of fs)await tx('readwrite',s=>s.put({id:uid(),n:f.name,y:LF.y,s:LF.s,m,z:f.size,b:f}))}catch(x){alert('Salvataggio non riuscito: spazio insufficiente o navigazione privata.')}
+ route()}
+const REPO=(()=>{const h=location.hostname,m=h.match(/^(.+)\.github\.io$/);if(!m)return null;const r=location.pathname.split('/')[1];return{o:m[1],r:r&&!r.includes('.')?r:h}})();
+async function repoFiles(){
+ if(!REPO)return[];
+ try{const t=await(await fetch(`https://api.github.com/repos/${REPO.o}/${REPO.r}/git/trees/HEAD?recursive=1`)).json();
+ return(t.tree||[]).filter(x=>x.type==='blob'&&/^pdf\/.+\.pdf$/i.test(x.path)).map(x=>{const p=x.path.split('/');return{id:'r:'+x.path,n:p[p.length-1],y:(p[1]||'').replace(/\D/g,'')||'?',s:(p[2]||'').replace(/\D/g,'')||'?',m:p.slice(3,-1).join(' / ')||'Generale',z:x.size||0,r:1}})}catch(x){return[]}}
+async function fRepo(){
+ const m=$('#fm').value.trim();
+ if(!REPO){alert('Funziona solo dal sito pubblicato su GitHub Pages.');return}
+ if(!m){alert('Scrivi prima la materia.');return}
+ LF={y:$('#fy').value,s:$('#fs').value};
+ let b='main';try{b=(await(await fetch(`https://api.github.com/repos/${REPO.o}/${REPO.r}`)).json()).default_branch||b}catch(x){}
+ open(`https://github.com/${REPO.o}/${REPO.r}/upload/${b}/`+['pdf','Anno '+LF.y,'Semestre '+LF.s,m].map(encodeURIComponent).join('/'))}
+async function fOpen(id){
+ if(id.startsWith('r:')){const a=document.createElement('a');a.href=id.slice(2).split('/').map(encodeURIComponent).join('/');a.target='_blank';a.click();return}const r=await tx('readonly',s=>s.get(id));const a=document.createElement('a');a.href=URL.createObjectURL(r.b);a.target='_blank';a.click()}
+async function fDel(id){if(!confirm('Eliminare questo file?'))return;await tx('readwrite',s=>s.delete(id));route()}
+
+/* AREA PRIVATA: dati cifrati (AES-GCM) con chiave derivata da utente+password */
+let P=null,KEY=null,SALT=null,PB=false,ptab='trading',post=null;
+const BS=()=>PB?P:S,sv=()=>PB?psave():save();
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=b=>{let s='';for(const c of new Uint8Array(b))s+=String.fromCharCode(c);return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function kd(u,p,salt){const m=await crypto.subtle.importKey('raw',te.encode(u.trim().toLowerCase()+'\0'+p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function psave(){try{const iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,te.encode(JSON.stringify(P)));localStorage.setItem('hub-priv',JSON.stringify({s:b64(SALT),i:b64(iv),c:b64(c)}))}catch(x){alert('Salvataggio dei dati privati non riuscito.')}}
+const perr=m=>{$('#pe').textContent=m};
+async function login(){
+ if(!window.crypto?.subtle){perr('Il browser non supporta la cifratura: usa il sito via HTTPS.');return}
+ const u=$('#pu').value,p=$('#pp').value,v=JSON.parse(localStorage.getItem('hub-priv')||'null');
+ if(!u||p.length<8){perr('Inserisci utente e una password di almeno 8 caratteri.');return}
+ const D0={notes:[],tx:[],limit:0};
+ if(!v){SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await kd(u,p,SALT);P=D0;await psave();route();return}
+ try{const k=await kd(u,p,ub(v.s));P=Object.assign(D0,JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(v.i)},k,ub(v.c)))));KEY=k;SALT=ub(v.s);route()}catch(x){perr('Credenziali errate.')}}
+function lock(){P=null;KEY=null;route()}
+function pPriv(){
+ document.body.style.setProperty('--a','var(--c6)');
+ if(!P){const has=localStorage.getItem('hub-priv');
+  return `<h2>Area privata</h2><p class="sub">${has?'Accedi con le tue credenziali.':'Prima volta: scegli utente e password. Non sono recuperabili se le dimentichi.'}</p><div class="card" style="max-width:380px;display:grid;gap:10px"><input id="pu" placeholder="Utente" autocomplete="username"><input id="pp" type="password" placeholder="Password (min. 8 caratteri)" autocomplete="${has?'current-password':'new-password'}" onkeydown="if(event.key==='Enter')login()"><button class="btn" onclick="login()">${has?'Entra':'Crea accesso'}</button><small id="pe" class="neg" role="alert"></small></div>`}
+ PB=ptab==='budget';
+ const bt=t=>`style="${ptab===t?'':'background:var(--mut)'}" onclick="ptab='${t}';route()"`;
+ const tabs=`<div class="row"><button class="btn" ${bt('trading')}>Trading XAUUSD</button><button class="btn" ${bt('budget')}>Budget privato</button><button class="x" style="margin-left:auto;font-size:15px" onclick="lock()">Esci 🔒</button></div>`;
+ if(PB)return tabs+pBudget();
+ post=tv;
+ return tabs+`<h2>Trading XAUUSD</h2><p class="sub">Grafico in tempo reale (TradingView) e diario degli appunti.</p>
+ <div class="card" style="margin-bottom:18px"><div id="tv" style="height:540px"></div></div>
+ <div class="card"><b>Diario di trading</b><div class="row" style="margin:12px 0"><textarea id="tt" placeholder="Setup, motivo dell’ingresso, esito…" style="flex:1;min-height:70px"></textarea><button class="btn" onclick="tAdd()">Salva</button></div>
+ ${P.notes.map(x=>`<div class="li"><div class="g"><span style="white-space:pre-wrap">${e(x.t)}</span><small>${x.d}</small></div><button class="x" aria-label="Elimina" onclick="tDel('${x.id}')">×</button></div>`).join('')||'<div class="empty">Nessun appunto di trading.</div>'}</div>`}
+function tv(){
+ const mk=()=>new TradingView.widget({autosize:true,symbol:'OANDA:XAUUSD',interval:'15',timezone:'Europe/Rome',theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',style:'1',locale:'it',allow_symbol_change:true,container_id:'tv'});
+ if(window.TradingView)return mk();
+ const s=document.createElement('script');s.src='https://s3.tradingview.com/tv.js';s.onload=mk;
+ s.onerror=()=>{$('#tv').innerHTML='<div class="empty">Grafico non caricato: controlla la connessione o il blocco annunci.</div>'};document.head.append(s)}
+function tAdd(){const t=$('#tt').value.trim();if(!t)return;P.notes.unshift({id:uid(),d:new Date().toLocaleString('it-IT'),t});psave();route()}
+function tDel(id){P.notes=P.notes.filter(x=>x.id!==id);psave();route()}
+
+/* ROUTER */
+const R={appunti:pNotes,budget:pBudget,esami:pEsami,business:pBiz,file:pFiles,privato:pPriv};
+function route(){const h=(location.hash||'#appunti').slice(1);const k=R[h]?h:'appunti';
+ PB=false;post=null;
+ document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));
+ $('#m').innerHTML=R[k]();if(post)post()}
+addEventListener('hashchange',()=>{prev=false;route()});route();
+</script>
+</body>
+</html>
